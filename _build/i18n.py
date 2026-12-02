@@ -38,9 +38,9 @@ MAIL_ENC = 'Q0RMRWpHS1NLRkVNQ1leQ0lZQ0RJBElFRwZOQ1laS15JQmpHS1NLRkVNQ1leQ0lZQ0RJ
 # in JavaScript at the moment the driver submits the form. Harvester bots read
 # HTML with a regexp and do not run scripts or submit forms, so there is nothing
 # for them to pick up. Empty CONTACT_ENC = no block at all.
-CONTACT_ENC = 'ZENJQQpuBAYKZV1ET1hWExsdHR4TGx8SEg=='   # "Nick D., Owner|917…" — restored 2026-12-01 at Alex's request;
-                                                       # was pulled once because the line is personal. Re-encode:
-                                                       #     python3 _build/build.py --encode "Name, Owner|9175551234"
+CONTACT_ENC = ''   # the owner's personal line: taken off the site in d0a69a8 (spam), stays off until
+                   # Alex decides otherwise. A company line goes into COMPANY['phone'] below instead.
+                   # To re-enable:  python3 _build/build.py --encode "Name, Owner|9175551234"
 
 
 # --- where the forms post ---------------------------------------------------
@@ -65,8 +65,8 @@ COMPANY = dict(
     city='Cleveland',
     region='TN',
     zip='',                 # TODO Alex: ZIP, e.g. '37311'
-    phone='',               # TODO Alex: company line in E.164, e.g. '+14235550123' — goes into JSON-LD only;
-                            #            the trust block shows the direct line from CONTACT_ENC
+    phone='',               # TODO Alex: company line in E.164, e.g. '+14235550123' — goes into JSON-LD;
+                            #            the trust-block phone row shows CONTACT_ENC (above) and stays hidden while it is empty
     ins_liability='',       # TODO Alex: auto liability limit as text, e.g. '$1,000,000'
     ins_cargo='',           # TODO Alex: cargo limit as text, e.g. '$100,000'
     geo=None,               # optional: (lat, lon) of the office for LocalBusiness, e.g. (35.1595, -84.8766)
