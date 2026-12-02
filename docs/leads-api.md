@@ -145,6 +145,12 @@ Still answer `OPTIONS` — some privacy extensions force a preflight.
 
 ## What the TMS should do with a lead (recommendation)
 
+**Rule from Alex (2026-12-02): leads are never forwarded to a personal phone** —
+no SMS, no call forwarding, no personal Telegram account. Notifications go to the
+work Telegram chat and the company mailboxes only. The site itself shows no
+personal phone or personal data of the owner, and the endpoint must not leak
+any in its responses either.
+
 1. Store it with `received_at`, `ip` (for abuse only), `lang`, `utm`, raw body.
 2. Notify the recruiting Telegram chat with `text` + a link to the lead.
 3. For `driver`: create a candidate; `consent = true` + `lang` + `ts` is the

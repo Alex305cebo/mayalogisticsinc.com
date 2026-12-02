@@ -4,6 +4,9 @@ Alternative to the TMS endpoint. Same contract (`docs/leads-api.md`): the site
 posts JSON here, the worker drops bots and sends each application or rate
 request to a Telegram chat. Free tier is plenty (100k requests/day).
 
+**Rule from Alex (2026-12-02):** `TELEGRAM_CHAT_ID` is the **work** recruiting chat,
+never a personal account — leads must not reach a personal phone.
+
 ## Deploy (once, ~5 minutes)
 
 1. Create a bot in Telegram: talk to `@BotFather` → `/newbot` → copy the token.

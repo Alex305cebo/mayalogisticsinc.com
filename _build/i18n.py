@@ -32,6 +32,8 @@ MAIL_ENC = 'Q0RMRWpHS1NLRkVNQ1leQ0lZQ0RJBElFRwZOQ1laS15JQmpHS1NLRkVNQ1leQ0lZQ0RJ
 
 
 # --- direct line, shown only after the application is filled in -------------
+# Alex's rule (2026-12-02): no personal phone or personal data of the owner may
+# be reachable from the pages. Only a company line may ever go here.
 # The number is a personal one, so it is never written out in plain text: not in
 # the HTML, not here in the repository (this repo is public). What is stored is
 # the pair "name|digits" XOR-ed with 42 and base64-encoded; the page decodes it
@@ -60,7 +62,7 @@ COMPANY = dict(
     legal_name='Maya Logistics Inc',
     founded=2007,
     usdot='',               # TODO Alex: USDOT number, digits only — e.g. '1234567'
-    mc='',                  # TODO Alex: MC number, digits only — e.g. '987654' (shown as MC-987654)
+    mc='626911',            # MC number (from Alex, 2026-12-02), shown as MC-626911
     street='',              # TODO Alex: street address of the office / yard
     city='Cleveland',
     region='TN',
@@ -544,12 +546,11 @@ T['en'].update(dict(
     trust_eyebrow="Verified carrier",
     trust_h2="Check us before you call.",
     trust_lead="Our authority, insurance and safety record are public. Look us up on the FMCSA register — the numbers below are the ones to search by.",
-    trust_safer="Check on FMCSA SAFER",
     trust_usdot="USDOT number", trust_mc="MC number",
     trust_ins="Insurance", trust_ins_liab="auto liability", trust_ins_cargo="cargo",
     trust_since="In business since", trust_years="{n} years under our own authority",
-    trust_addr="Office", trust_phone="Direct line", trust_phone_show="Show the number",
-    trust_phone_note="Owner answers. Call about a job or a load.",
+    trust_addr="Office", trust_phone="Phone", trust_phone_show="Show the number",
+    trust_phone_note="Dispatch answers around the clock — about a job or a load.",
 
     oo_eyebrow="Owner-operators",
     oo_h2="The deal, in plain numbers.",
@@ -657,12 +658,11 @@ T['ru'].update(dict(
     trust_eyebrow="Проверенный перевозчик",
     trust_h2="Проверьте нас до звонка.",
     trust_lead="Наше авторити, страховка и история безопасности открыты. Найдите нас в реестре FMCSA — искать по номерам ниже.",
-    trust_safer="Проверить в FMCSA SAFER",
     trust_usdot="Номер USDOT", trust_mc="Номер MC",
     trust_ins="Страховка", trust_ins_liab="auto liability", trust_ins_cargo="cargo",
     trust_since="Работаем с", trust_years="{n} лет под своим авторити",
-    trust_addr="Офис", trust_phone="Прямой номер", trust_phone_show="Показать номер",
-    trust_phone_note="Отвечает владелец. Звоните по работе или по грузу.",
+    trust_addr="Офис", trust_phone="Телефон", trust_phone_show="Показать номер",
+    trust_phone_note="Диспетчерская отвечает круглосуточно — по работе или по грузу.",
 
     oo_eyebrow="Owner-operator",
     oo_h2="Условия — простыми цифрами.",
@@ -770,12 +770,11 @@ T['es'].update(dict(
     trust_eyebrow="Transportista verificado",
     trust_h2="Verifíquenos antes de llamar.",
     trust_lead="Nuestra autoridad, el seguro y el historial de seguridad son públicos. Búsquenos en el registro de la FMCSA — los números de abajo son los que hay que buscar.",
-    trust_safer="Verificar en FMCSA SAFER",
     trust_usdot="Número USDOT", trust_mc="Número MC",
     trust_ins="Seguro", trust_ins_liab="auto liability", trust_ins_cargo="cargo",
     trust_since="En el negocio desde", trust_years="{n} años con autoridad propia",
-    trust_addr="Oficina", trust_phone="Línea directa", trust_phone_show="Mostrar el número",
-    trust_phone_note="Contesta el dueño. Llame por trabajo o por una carga.",
+    trust_addr="Oficina", trust_phone="Teléfono", trust_phone_show="Mostrar el número",
+    trust_phone_note="El despacho contesta a toda hora — por trabajo o por una carga.",
 
     oo_eyebrow="Owner-operators",
     oo_h2="El trato, en números claros.",

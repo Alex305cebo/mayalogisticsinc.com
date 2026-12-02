@@ -123,13 +123,6 @@ def company_vars(t):
     v['usdot_hidden'] = '' if C['usdot'] else ' hidden'
     v['mc_hidden'] = '' if C['mc'] else ' hidden'
     v['dot_line_hidden'] = '' if (C['usdot'] and C['mc']) else ' hidden'
-    if C['usdot']:
-        v['safer_url'] = ('https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot'
-                          '&query_param=USDOT&query_string=%s' % C['usdot'])
-        v['safer_hidden'] = ''
-    else:
-        v['safer_url'] = 'https://safer.fmcsa.dot.gov/CompanySnapshot.aspx'
-        v['safer_hidden'] = ' hidden'
     v['ins_liability'] = C['ins_liability'] or ''
     v['ins_hidden'] = '' if C['ins_liability'] else ' hidden'
     v['ins_cargo_html'] = ('<span class="tcell-2">%s<small>%s</small></span>' % (C['ins_cargo'], t['trust_ins_cargo'])
