@@ -256,7 +256,7 @@
         var v = (el.value || '').trim();
         data[el.name] = v;
         var shown = v;
-        if (el.tagName === 'SELECT' && el.selectedIndex >= 0) shown = el.options[el.selectedIndex].text;
+        if (v && el.tagName === 'SELECT' && el.selectedIndex >= 0) shown = el.options[el.selectedIndex].text;
         lines.push(label + ': ' + (shown || '—'));
       }
     });
@@ -325,7 +325,7 @@
   }
 
   function showDone(form) {
-    Array.prototype.forEach.call(form.querySelectorAll('fieldset, .fsteps, .fields, .step-nav, h3, .form-note'), function (el) {
+    Array.prototype.forEach.call(form.querySelectorAll('fieldset, .fsteps, :scope > .fields, :scope > .step-nav, :scope > h3, :scope > .form-note'), function (el) {
       el.hidden = true;
     });
     setStatus(form, '');
@@ -406,9 +406,12 @@
       e.preventDefault();
       if (busy) return;
       if (!form.checkValidity()) {
-        // the invalid field may sit on the other (hidden) step
-        if (steps.length && !validStep(1)) { showStep(1); return; }
-        if (steps.length && !validStep(2)) { showStep(2); return; }
+        // the invalid field may sit on the other (hidden) step: show it first,
+        // otherwise the browser has nowhere to draw the message
+        if (steps.length) {
+          showStep(1); if (!validStep(1)) return;
+          showStep(2); if (!validStep(2)) return;
+        }
         form.reportValidity();
         return;
       }

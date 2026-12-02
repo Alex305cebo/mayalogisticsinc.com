@@ -1,0 +1,11 @@
+name = "maya-leads"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Public vars. Secrets are NOT here — see README.md.
+[vars]
+ALLOWED_ORIGIN = "https://mayalogisticsinc.com"
+# FORWARD_URL = "https://app.mayalogisticsinc.com/api/leads"   # optional: also hand every lead to the TMS
+
+# Optional custom route instead of the *.workers.dev address:
+# routes = [{ pattern = "leads.mayalogisticsinc.com", custom_domain = true }]

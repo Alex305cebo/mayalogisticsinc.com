@@ -35,7 +35,7 @@ i18n.T['kk'] = KK
 
 VER = '6'          # cache-buster for site.css / site.js
 SITE = 'https://mayalogisticsinc.com'
-TODAY = '2026-12-01'    # lastmod in the sitemap and datePosted of the job postings
+TODAY = '2026-12-02'    # lastmod in the sitemap and datePosted of the job postings
 JOB_DAYS = 120          # a JobPosting must carry validThrough; refreshed on every build
 
 US_STATES = [
