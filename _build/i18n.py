@@ -61,7 +61,7 @@ LEADS_API = 'https://app.mayalogisticsinc.com/api/leads'
 COMPANY = dict(
     legal_name='Maya Logistics Inc',
     founded=2007,
-    usdot='',               # TODO Alex: USDOT number, digits only — e.g. '1234567'
+    usdot='1708530',        # USDOT (open FMCSA data, relayed by Alex's session 2026-12-02)
     mc='626911',            # MC number (from Alex, 2026-12-02), shown as MC-626911
     street='',              # TODO Alex: street address of the office / yard
     city='Cleveland',
@@ -76,11 +76,11 @@ COMPANY = dict(
 )
 
 # Owner-operator percentage shown in the terms block. Taken from the existing
-# "30–32% of gross" wording on the site.
-# TODO Alex: confirm — 30–32% is the company-driver percentage plan; an
+# "30–34% of gross" wording on the site.
+# TODO Alex: confirm — 30–34% is the company-driver percentage plan; an
 # owner-operator lease is usually quoted the other way round (85–90% to the
 # truck). Change the text here, it flows into all six languages.
-OO_PCT = '30–32%'
+OO_PCT = '30–34%'
 
 # Where "our dispatchers train at Dispatch4You" points, by site language.
 D4Y_URL = {
@@ -102,9 +102,9 @@ PHONE_TEXT = {
 # ============================== ENGLISH ==============================
 T['en'] = dict(
     title="Maya Logistics Inc | CDL-A Jobs | Hiring Truck Drivers — 48 States",
-    desc="Maya Logistics Inc is hiring CDL Class A drivers and owner-operators. Top pay 70–72¢ per mile or 30–32% of gross, new 2026 trucks, dry van and power only, all 48 states, dispatch in five languages.",
+    desc="Maya Logistics Inc is hiring CDL Class A drivers and owner-operators. Top pay 70–72¢ per mile or 30–34% of gross, new 2026 trucks, dry van and power only, all 48 states, dispatch in five languages.",
     og_title="Maya Logistics Inc — Hiring CDL Class A Drivers",
-    og_desc="70–72¢ per mile or 30–32% of gross. New 2026 trucks, dry van and power only, all 48 states, dispatch in five languages.",
+    og_desc="70–72¢ per mile or 30–34% of gross. New 2026 trucks, dry van and power only, all 48 states, dispatch in five languages.",
 
     nav_menu="Menu",
     nav_positions="Positions",
@@ -122,7 +122,7 @@ T['en'] = dict(
     hero_h1="We're hiring <em>CDL-A drivers</em> and owner-operators.",
     hero_lead="Dry van and power only across all 48 states, run on our own authority since 2007. Two pay plans to choose from, new 2026 trucks, and a dispatcher who actually speaks your language — around the clock.",
     chip_cpm="Top pay <b>70–72¢</b> per mile",
-    chip_pct="or <b>30–32%</b> of gross",
+    chip_pct="or <b>30–34%</b> of gross",
     chip_trucks="New <b>2026</b> trucks",
     chip_states="<b>48</b> states",
 
@@ -247,9 +247,9 @@ T['en'] = dict(
 # ============================== РУССКИЙ ==============================
 T['ru'] = dict(
     title="Maya Logistics Inc — работа для водителей CDL класса A по 48 штатам",
-    desc="Maya Logistics Inc набирает водителей CDL класса A и owner-operator. 70–72¢ за милю или 30–32% от гросса, новые траки 2026, dry van и power only, все 48 штатов, диспетчер говорит по-русски.",
+    desc="Maya Logistics Inc набирает водителей CDL класса A и owner-operator. 70–72¢ за милю или 30–34% от гросса, новые траки 2026, dry van и power only, все 48 штатов, диспетчер говорит по-русски.",
     og_title="Maya Logistics Inc — набор водителей CDL класса A",
-    og_desc="70–72¢ за милю или 30–32% от гросса. Новые траки 2026, dry van и power only, 48 штатов, диспетчер говорит по-русски.",
+    og_desc="70–72¢ за милю или 30–34% от гросса. Новые траки 2026, dry van и power only, 48 штатов, диспетчер говорит по-русски.",
 
     nav_menu="Меню",
     nav_positions="Вакансии",
@@ -267,7 +267,7 @@ T['ru'] = dict(
     hero_h1="Набираем <em>водителей CDL-A</em> и owner-operator.",
     hero_lead="Dry van и power only по всем 48 штатам, работаем под своим авторити с 2007 года. Два варианта оплаты на выбор, новые траки 2026 года и диспетчер, который говорит на вашем языке — круглые сутки.",
     chip_cpm="До <b>70–72¢</b> за милю",
-    chip_pct="или <b>30–32%</b> от гросса",
+    chip_pct="или <b>30–34%</b> от гросса",
     chip_trucks="Новые траки <b>2026</b>",
     chip_states="<b>48</b> штатов",
 
@@ -392,9 +392,9 @@ T['ru'] = dict(
 # ============================== ESPAÑOL ==============================
 T['es'] = dict(
     title="Maya Logistics Inc | Empleo CDL-A | Contratamos camioneros — 48 estados",
-    desc="Maya Logistics Inc contrata conductores CDL Clase A y owner-operators. Pago de 70–72¢ por milla o 30–32% del bruto, camiones nuevos 2026, dry van y power only, los 48 estados, despacho en cinco idiomas.",
+    desc="Maya Logistics Inc contrata conductores CDL Clase A y owner-operators. Pago de 70–72¢ por milla o 30–34% del bruto, camiones nuevos 2026, dry van y power only, los 48 estados, despacho en cinco idiomas.",
     og_title="Maya Logistics Inc — Contratamos conductores CDL Clase A",
-    og_desc="70–72¢ por milla o 30–32% del bruto. Camiones nuevos 2026, dry van y power only, los 48 estados, despacho en cinco idiomas.",
+    og_desc="70–72¢ por milla o 30–34% del bruto. Camiones nuevos 2026, dry van y power only, los 48 estados, despacho en cinco idiomas.",
 
     nav_menu="Menú",
     nav_positions="Vacantes",
@@ -412,7 +412,7 @@ T['es'] = dict(
     hero_h1="Contratamos <em>conductores CDL-A</em> y owner-operators.",
     hero_lead="Dry van y power only por los 48 estados, con autoridad propia desde 2007. Dos planes de pago a elegir, camiones nuevos 2026 y un despachador que de verdad habla tu idioma — a cualquier hora.",
     chip_cpm="Hasta <b>70–72¢</b> por milla",
-    chip_pct="o <b>30–32%</b> del bruto",
+    chip_pct="o <b>30–34%</b> del bruto",
     chip_trucks="Camiones nuevos <b>2026</b>",
     chip_states="<b>48</b> estados",
 
@@ -613,7 +613,7 @@ T['en'].update(dict(
 
     job_solo_t="CDL-A OTR Truck Driver (Solo) — Dry Van / Power Only",
     job_team_t="CDL-A OTR Team Truck Driver — Dry Van / Power Only",
-    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–32% of gross",
+    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–34% of gross",
     job_desc_tail="Dry van and power only freight across all 48 states, new 2026 trucks, ELD on every unit, dispatch in English, Spanish, Russian, Ukrainian and Romanian. Apply on the website — we call back the same business day.",
     job_quals="Valid Class A CDL; current DOT medical card; authorization to work in the U.S.; acceptable MVR and PSP record; ready to run OTR.",
 
@@ -725,7 +725,7 @@ T['ru'].update(dict(
 
     job_solo_t="Водитель CDL-A OTR (Solo) — Dry Van / Power Only",
     job_team_t="Водители CDL-A OTR Team — Dry Van / Power Only",
-    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–32% от гросса",
+    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–34% от гросса",
     job_desc_tail="Dry van и power only по всем 48 штатам, новые траки 2026, ELD на каждой машине, диспетчер по-английски, по-испански, по-русски, по-украински и по-румынски. Анкета на сайте — перезваниваем в тот же рабочий день.",
     job_quals="Действующий CDL класса A; актуальная медкарта DOT; разрешение на работу в США; приемлемые MVR и PSP; готовность к OTR.",
 
@@ -837,7 +837,7 @@ T['es'].update(dict(
 
     job_solo_t="Conductor CDL-A OTR (Solo) — Dry Van / Power Only",
     job_team_t="Conductores CDL-A OTR Team — Dry Van / Power Only",
-    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–32% del gross",
+    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–34% del gross",
     job_desc_tail="Dry van y power only por los 48 estados, camiones nuevos 2026, ELD en cada unidad, despacho en inglés, español, ruso, ucraniano y rumano. Solicite en el sitio — le llamamos el mismo día hábil.",
     job_quals="CDL clase A vigente; tarjeta médica DOT al día; autorización para trabajar en EE. UU.; MVR y PSP aceptables; disponible para OTR.",
 

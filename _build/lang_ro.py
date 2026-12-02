@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 D = dict(
     title="Maya Logistics Inc | Locuri de muncă CDL-A | Angajăm șoferi — 48 de state",
-    desc="Maya Logistics Inc angajează șoferi CDL clasa A și owner-operatori. Plată 70–72¢ pe milă sau 30–32% din brut, camioane noi 2026, dry van și power only, toate cele 48 de state, dispecerat în cinci limbi.",
+    desc="Maya Logistics Inc angajează șoferi CDL clasa A și owner-operatori. Plată 70–72¢ pe milă sau 30–34% din brut, camioane noi 2026, dry van și power only, toate cele 48 de state, dispecerat în cinci limbi.",
     og_title="Maya Logistics Inc — angajăm șoferi CDL clasa A",
-    og_desc="70–72¢ pe milă sau 30–32% din brut. Camioane noi 2026, dry van și power only, 48 de state, dispecerat în cinci limbi.",
+    og_desc="70–72¢ pe milă sau 30–34% din brut. Camioane noi 2026, dry van și power only, 48 de state, dispecerat în cinci limbi.",
 
     nav_menu="Meniu",
     nav_positions="Posturi",
@@ -21,7 +21,7 @@ D = dict(
     hero_h1="Angajăm <em>șoferi CDL-A</em> și owner-operatori.",
     hero_lead="Dry van și power only în toate cele 48 de state, sub autoritatea noastră din 2007. Două variante de plată la alegere, camioane noi din 2026 și un dispecer care chiar vorbește limba ta — non-stop.",
     chip_cpm="Până la <b>70–72¢</b> pe milă",
-    chip_pct="sau <b>30–32%</b> din brut",
+    chip_pct="sau <b>30–34%</b> din brut",
     chip_trucks="Camioane noi <b>2026</b>",
     chip_states="<b>48</b> de state",
 
@@ -217,7 +217,7 @@ D.update(dict(
 
     job_solo_t="Șofer CDL-A OTR (Solo) — Dry Van / Power Only",
     job_team_t="Șoferi CDL-A OTR Team — Dry Van / Power Only",
-    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–32% din gross",
+    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–34% din gross",
     job_desc_tail="Dry van și power only în toate cele 48 de state, camioane noi 2026, ELD pe fiecare unitate, dispecerat în engleză, spaniolă, rusă, ucraineană și română. Aplicați pe site — vă sunăm înapoi în aceeași zi lucrătoare.",
     job_quals="CDL clasa A valabil; card medical DOT la zi; drept de muncă în SUA; MVR și PSP acceptabile; disponibil pentru OTR.",
 

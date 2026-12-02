@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 D = dict(
     title="Maya Logistics Inc — робота для водіїв CDL класу A по 48 штатах",
-    desc="Maya Logistics Inc набирає водіїв CDL класу A та owner-operator. 70–72¢ за милю або 30–32% від гросу, нові траки 2026, dry van і power only, усі 48 штатів, диспетчер розмовляє українською.",
+    desc="Maya Logistics Inc набирає водіїв CDL класу A та owner-operator. 70–72¢ за милю або 30–34% від гросу, нові траки 2026, dry van і power only, усі 48 штатів, диспетчер розмовляє українською.",
     og_title="Maya Logistics Inc — набір водіїв CDL класу A",
-    og_desc="70–72¢ за милю або 30–32% від гросу. Нові траки 2026, dry van і power only, 48 штатів, диспетчер розмовляє українською.",
+    og_desc="70–72¢ за милю або 30–34% від гросу. Нові траки 2026, dry van і power only, 48 штатів, диспетчер розмовляє українською.",
 
     nav_menu="Меню",
     nav_positions="Вакансії",
@@ -21,7 +21,7 @@ D = dict(
     hero_h1="Набираємо <em>водіїв CDL-A</em> та owner-operator.",
     hero_lead="Dry van і power only по всіх 48 штатах, працюємо під власним авторіті з 2007 року. Два варіанти оплати на вибір, нові траки 2026 року і диспетчер, який справді розмовляє вашою мовою — цілодобово.",
     chip_cpm="До <b>70–72¢</b> за милю",
-    chip_pct="або <b>30–32%</b> від гросу",
+    chip_pct="або <b>30–34%</b> від гросу",
     chip_trucks="Нові траки <b>2026</b>",
     chip_states="<b>48</b> штатів",
 
@@ -217,7 +217,7 @@ D.update(dict(
 
     job_solo_t="Водій CDL-A OTR (Solo) — Dry Van / Power Only",
     job_team_t="Водії CDL-A OTR Team — Dry Van / Power Only",
-    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–32% від гросу",
+    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–34% від гросу",
     job_desc_tail="Dry van і power only по всіх 48 штатах, нові траки 2026, ELD на кожній машині, диспетчер англійською, іспанською, російською, українською та румунською. Анкета на сайті — передзвонюємо того самого робочого дня.",
     job_quals="Чинний CDL класу A; актуальна медкарта DOT; дозвіл на роботу в США; прийнятні MVR і PSP; готовність до OTR.",
 

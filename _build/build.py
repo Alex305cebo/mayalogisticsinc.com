@@ -220,7 +220,7 @@ def jsonld(code, path, t):
     }
     pct = {
         '@type': 'MonetaryAmount', 'currency': 'USD',
-        'value': {'@type': 'QuantitativeValue', 'minValue': 30, 'maxValue': 32, 'unitText': 'PERCENT'},
+        'value': {'@type': 'QuantitativeValue', 'minValue': 30, 'maxValue': 34, 'unitText': 'PERCENT'},
     }
     jobs = []
     for ident, title, body, etype, pay in (
