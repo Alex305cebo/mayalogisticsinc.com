@@ -38,7 +38,54 @@ MAIL_ENC = 'Q0RMRWpHS1NLRkVNQ1leQ0lZQ0RJBElFRwZOQ1laS15JQmpHS1NLRkVNQ1leQ0lZQ0RJ
 # in JavaScript at the moment the driver submits the form. Harvester bots read
 # HTML with a regexp and do not run scripts or submit forms, so there is nothing
 # for them to pick up. Empty CONTACT_ENC = no block at all.
-CONTACT_ENC = ''
+CONTACT_ENC = 'ZENJQQpuBAYKZV1ET1hWExsdHR4TGx8SEg=='   # "Nick D., Owner|917…" — restored 2026-12-01 at Alex's request;
+                                                       # was pulled once because the line is personal. Re-encode:
+                                                       #     python3 _build/build.py --encode "Name, Owner|9175551234"
+
+
+# --- where the forms post ---------------------------------------------------
+# One constant. The driver application and the shipper quote request are sent
+# here as JSON (contract: docs/leads-api.md). If the endpoint does not answer,
+# the browser falls back to the mailto flow above, so nothing is ever lost.
+# Alternative without the TMS: deploy _build/worker/ to Cloudflare and put the
+# worker's URL here instead.
+LEADS_API = 'https://app.mayalogisticsinc.com/api/leads'
+
+
+# --- company facts: trust block + JSON-LD ----------------------------------
+# Rendered on every page and inside the Organization / LocalBusiness /
+# JobPosting structured data. An empty string = that row is hidden and the
+# field is left out of the JSON-LD; build.py prints what is still empty.
+COMPANY = dict(
+    legal_name='Maya Logistics Inc',
+    founded=2007,
+    usdot='',               # TODO Alex: USDOT number, digits only — e.g. '1234567'
+    mc='',                  # TODO Alex: MC number, digits only — e.g. '987654' (shown as MC-987654)
+    street='',              # TODO Alex: street address of the office / yard
+    city='Cleveland',
+    region='TN',
+    zip='',                 # TODO Alex: ZIP, e.g. '37311'
+    phone='',               # TODO Alex: company line in E.164, e.g. '+14235550123' — goes into JSON-LD only;
+                            #            the trust block shows the direct line from CONTACT_ENC
+    ins_liability='',       # TODO Alex: auto liability limit as text, e.g. '$1,000,000'
+    ins_cargo='',           # TODO Alex: cargo limit as text, e.g. '$100,000'
+    geo=None,               # optional: (lat, lon) of the office for LocalBusiness, e.g. (35.1595, -84.8766)
+    same_as=[],             # optional: public profiles, e.g. ['https://www.linkedin.com/company/…']
+)
+
+# Owner-operator percentage shown in the terms block. Taken from the existing
+# "30–32% of gross" wording on the site.
+# TODO Alex: confirm — 30–32% is the company-driver percentage plan; an
+# owner-operator lease is usually quoted the other way round (85–90% to the
+# truck). Change the text here, it flows into all six languages.
+OO_PCT = '30–32%'
+
+# Where "our dispatchers train at Dispatch4You" points, by site language.
+D4Y_URL = {
+    'en': 'https://dispatch4you.com/en/',
+    'ru': 'https://dispatch4you.com/',
+    'uk': 'https://dispatch4you.com/',
+}
 
 PHONE_TEXT = {
     'en': ('Prefer to call?', 'Call about your application any time.'),
@@ -119,12 +166,12 @@ T['en'] = dict(
 
     apply_eyebrow="Driver application",
     apply_h2="Tell us about yourself.",
-    apply_lead="Fill this in and we get back to you the same business day. Nothing is stored on this website — the form just writes the letter for you, ready to send from Gmail or from your own mail app.",
+    apply_lead="Two short steps, and we call you back the same business day. The application goes straight to our dispatch system; if the connection fails, the form turns into an e-mail you can send from Gmail or your mail app.",
     apply_direct="Prefer to write directly?",
     apply_subject="Driver application — Maya Logistics",
     apply_ready="Your application is ready",
     f_name="Full name", f_phone="Phone", f_email="E-mail", f_pos="Position",
-    f_cdl="CDL state", f_exp="OTR experience", f_exp_ph="e.g. 3 years",
+    f_cdl="CDL state",
     f_msg="Anything we should know", f_send="Send application",
     f_privacy="We use what you send only to contact you about driving with Maya Logistics.",
 
@@ -264,12 +311,12 @@ T['ru'] = dict(
 
     apply_eyebrow="Анкета водителя",
     apply_h2="Расскажите о себе.",
-    apply_lead="Заполните — ответим в тот же рабочий день. На сайте ничего не сохраняется: форма просто соберёт за вас письмо, готовое к отправке из Gmail или из вашей почтовой программы.",
+    apply_lead="Два коротких шага — и мы перезвоним в тот же рабочий день. Анкета уходит прямо в нашу диспетчерскую систему; если связи нет, форма превратится в письмо, которое можно отправить из Gmail или почтовой программы.",
     apply_direct="Проще написать напрямую?",
     apply_subject="Анкета водителя — Maya Logistics",
     apply_ready="Анкета готова",
     f_name="Имя и фамилия", f_phone="Телефон", f_email="E-mail", f_pos="Позиция",
-    f_cdl="Штат CDL", f_exp="Стаж OTR", f_exp_ph="например, 3 года",
+    f_cdl="Штат CDL",
     f_msg="Что ещё нам стоит знать", f_send="Отправить анкету",
     f_privacy="Данные из анкеты используем только для связи по работе в Maya Logistics.",
 
@@ -409,12 +456,12 @@ T['es'] = dict(
 
     apply_eyebrow="Solicitud de conductor",
     apply_h2="Cuéntanos de ti.",
-    apply_lead="Llénala y te contestamos el mismo día hábil. En el sitio no se guarda nada: el formulario solo redacta la carta por ti, lista para enviar desde Gmail o desde tu programa de correo.",
+    apply_lead="Dos pasos cortos y te llamamos el mismo día hábil. La solicitud va directo a nuestro sistema de despacho; si falla la conexión, el formulario se convierte en un correo que puedes enviar desde Gmail o tu programa de correo.",
     apply_direct="¿Prefieres escribir directo?",
     apply_subject="Solicitud de conductor — Maya Logistics",
     apply_ready="Tu solicitud está lista",
     f_name="Nombre completo", f_phone="Teléfono", f_email="Correo", f_pos="Puesto",
-    f_cdl="Estado del CDL", f_exp="Experiencia OTR", f_exp_ph="por ejemplo, 3 años",
+    f_cdl="Estado del CDL",
     f_msg="Algo más que debamos saber", f_send="Enviar solicitud",
     f_privacy="Usamos lo que nos envías únicamente para contactarte sobre manejar con Maya Logistics.",
 
@@ -484,3 +531,348 @@ T['es'] = dict(
     mbox_letter="Texto del mensaje", mbox_no_app="No se abrió ningún programa de correo. El mensaje ya está copiado: péguelo en su correo o use «Abrir en Gmail».",
     mbox_note="Copiado al portapapeles.",
 )
+
+
+# ============================================================================
+# 2026-12 additions: trust block, owner-operator terms, two-step application,
+# shipper quote form, legal pages, job postings. Same keys in every language;
+# build.py refuses to run if a language is missing one.
+# ============================================================================
+T['en'].update(dict(
+    nav_shippers="Shippers",
+
+    trust_eyebrow="Verified carrier",
+    trust_h2="Check us before you call.",
+    trust_lead="Our authority, insurance and safety record are public. Look us up on the FMCSA register — the numbers below are the ones to search by.",
+    trust_safer="Check on FMCSA SAFER",
+    trust_usdot="USDOT number", trust_mc="MC number",
+    trust_ins="Insurance", trust_ins_liab="auto liability", trust_ins_cargo="cargo",
+    trust_since="In business since", trust_years="{n} years under our own authority",
+    trust_addr="Office", trust_phone="Direct line", trust_phone_show="Show the number",
+    trust_phone_note="Owner answers. Call about a job or a load.",
+
+    oo_eyebrow="Owner-operators",
+    oo_h2="The deal, in plain numbers.",
+    oo_lead="You bring the truck, we bring the freight, the trailer and the back office. No forced dispatch — you say where you want to run and when you want to be home.",
+    oo_pct_t="of gross goes to you",
+    oo_pct_d="Percentage of the linehaul on every load, shown to you before you accept it. Settlements weekly.",
+    oo_in_t="What is included",
+    oo_in_1="Dispatch 24/7, load planning and broker check before you roll",
+    oo_in_2="53' dry van trailer for the loads that need one",
+    oo_in_3="ELD, tracking and the driver app with all load paperwork",
+    oo_in_4="Plates, IFTA filing and permits under our authority",
+    oo_out_t="What comes out of the gross",
+    oo_out_1="Fuel — you buy it, our fuel-card discounts apply",
+    oo_out_2="Occupational accident insurance",
+    oo_out_3="Your share of cargo and liability insurance",
+    oo_out_4="Escrow deposit, returned when you leave",
+    oo_note="The exact figures are put in writing in your lease agreement before you sign — nothing changes after.",
+    oo_btn="Apply as an owner-operator",
+
+    apply_pt1="Your own dispatcher calls you back — not a recruiter from a call center.",
+    apply_pt2="The PSP and Clearinghouse checks are run only with your consent, and you see the results.",
+    apply_pt3="Hired? Orientation in Cleveland, TN, and you are rolling within a week.",
+
+    f_step1="Step 1 of 2 — How to reach you", f_step2="Step 2 of 2 — Your experience",
+    f_step1_s="Contact", f_step2_s="Experience",
+    f_next="Next step", f_back="Back", f_choose="Choose…",
+    f_state="State you live in",
+    f_run="How do you want to run?",
+    f_run_co="Company driver", f_run_co_d="Our truck, per mile or percentage",
+    f_run_oo="Owner-operator", f_run_oo_d="Your truck under our authority",
+    f_pos_solo_d="One driver, coast to coast", f_pos_team_d="Two drivers, the truck keeps moving",
+    f_years="Years of CDL-A experience",
+    f_y0="Less than 1 year", f_y1="1–2 years", f_y3="3–5 years", f_y5="5+ years",
+    f_exptype="Experience with",
+    f_e_van="Dry van", f_e_reefer="Reefer", f_e_flat="Flatbed", f_e_team="Team driving", f_e_po="Power only",
+    f_avail="When can you start?",
+    f_truck="Your truck", f_truck_ph="e.g. 2021 Freightliner Cascadia",
+    f_consent_l="PSP / Clearinghouse consent", f_yes="yes",
+    f_consent="I authorize Maya Logistics Inc to obtain my FMCSA Pre-Employment Screening Program (PSP) record, to run a limited query of the FMCSA Drug &amp; Alcohol Clearinghouse, and to contact me by phone, text or e-mail about this application.",
+    f_consent_note="Both checks are required by federal rules (49 CFR §391.23 and Part 382) for every CDL hire. A full Clearinghouse query is run only after a conditional offer, with your separate consent on the FMCSA site.",
+    f_sending="Sending…",
+    f_fail="Our server did not answer, so the application is ready as an e-mail instead — send it from Gmail or your mail app and it reaches the same people.",
+    f_sent_t="Application received",
+    f_sent_d="It is already in our dispatch system. We call you back the same business day — or call us now:",
+    f_sent_call="Direct line",
+
+    comp_p3_a="Our dispatchers train at the",
+    comp_p3_b=" school — the same people who teach dispatch to the industry run our desk, so a driver gets planned miles, not guesses.",
+
+    ship_form_t="Request a rate",
+    fs_company="Company", fs_contact="Contact name",
+    fs_lane="Lane", fs_lane_ph="Chattanooga, TN → Dallas, TX",
+    fs_date="Pickup date", fs_eq="Equipment",
+    fs_cargo="Commodity and weight", fs_cargo_ph="e.g. palletized paper, 42,000 lb",
+    fs_send="Get a rate",
+    ship_sent_t="Request received",
+    ship_sent_d="A dispatcher comes back to you with a rate the same business day.",
+
+    foot_legal="Legal", foot_privacy="Privacy policy", foot_terms="Terms of use",
+
+    job_solo_t="CDL-A OTR Truck Driver (Solo) — Dry Van / Power Only",
+    job_team_t="CDL-A OTR Team Truck Driver — Dry Van / Power Only",
+    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–32% of gross",
+    job_desc_tail="Dry van and power only freight across all 48 states, new 2026 trucks, ELD on every unit, dispatch in English, Spanish, Russian, Ukrainian and Romanian. Apply on the website — we call back the same business day.",
+    job_quals="Valid Class A CDL; current DOT medical card; authorization to work in the U.S.; acceptable MVR and PSP record; ready to run OTR.",
+
+    pg_updated="Last updated", pg_back="Back to the site",
+
+    pv_title="Privacy policy",
+    pv_desc="What Maya Logistics Inc collects through the driver application and the quote form, where it is stored and for how long.",
+    pv_1_t="Who we are",
+    pv_1_d="Maya Logistics Inc, a motor carrier based in Cleveland, Tennessee, runs this website and is responsible for the data you send through it. Questions about this policy go to the mailbox in the footer.",
+    pv_2_t="What we collect",
+    pv_2_d="Driver application: name, phone, e-mail, state, CDL state, years and type of experience, start date, company driver or owner-operator, your message, and your consent to the PSP and Clearinghouse checks. Freight quote request: company, contact name, phone or e-mail, lane, pickup date, equipment, commodity and weight.\n\nWith every form we also record the page language, the time of submission, the page address and — if you came from an advertisement — its tags (utm). The site sets no cookies and uses no third-party analytics or trackers.",
+    pv_3_t="Why we use it",
+    pv_3_d="To review your application and call you back, to run the pre-employment checks federal rules require for a CDL driver, and to prepare a rate for a shipper. We do not sell or rent your data and do not use it for advertising.",
+    pv_4_t="Where it is stored",
+    pv_4_d="Submissions go to the company's transportation management system at app.mayalogisticsinc.com, where only dispatch and recruiting staff can see them. A copy may reach the company mailboxes and the recruiting chat in Telegram. If the server cannot be reached, the form prepares an e-mail that you send yourself to the same mailboxes.",
+    pv_5_t="How long we keep it",
+    pv_5_d="Applications of drivers who are not hired are kept for up to two years and then deleted. Once you are hired, the data becomes part of the driver qualification file, which federal rules require us to keep for the duration of employment and three years after. Quote requests are kept as long as needed to serve the account.",
+    pv_6_t="Who else sees it",
+    pv_6_d="FMCSA (PSP record and Clearinghouse query, only with your consent), the providers that run MVR and background checks, our insurer, and the hosting providers that run the site and the TMS. Nobody else.",
+    pv_7_t="Your rights",
+    pv_7_d="You can ask what we hold about you, ask us to correct or delete it, and withdraw consent at any time by writing to us. We answer within 30 days. Changes to this policy are published on this page with a new date.",
+
+    tm_title="Terms of use",
+    tm_desc="Terms for using mayalogisticsinc.com, sending a driver application or requesting a freight rate from Maya Logistics Inc.",
+    tm_1_t="About this site",
+    tm_1_d="This website presents Maya Logistics Inc, its driving positions and its freight services. The information is given for general guidance: pay figures are ranges that depend on the position, the lanes and the pay plan you choose, and the binding terms are those in your written agreement with the company.",
+    tm_2_t="Applications",
+    tm_2_d="Submitting an application creates no employment or lease contract. By sending it you confirm that the information is true and that you are authorized to work in the United States. We may decline an application without giving a reason.",
+    tm_3_t="Contact consent",
+    tm_3_d="By submitting a form you agree that we may call, text or e-mail you about your application or your quote request. You can ask us to stop at any time.",
+    tm_4_t="Rate quotes",
+    tm_4_d="A rate quote is an offer valid for the pickup date and the conditions stated in it. A load is booked only when we confirm it in writing with a rate confirmation.",
+    tm_5_t="Content and liability",
+    tm_5_d="Text, photos and the design of this site belong to Maya Logistics Inc or are used under license. The dispatch portal at app.mayalogisticsinc.com has its own terms. The site is provided as is; we are not liable for interruptions or for the content of external sites we link to.",
+    tm_6_t="Law and contact",
+    tm_6_d="These terms are governed by the laws of the State of Tennessee, USA. Questions go to the mailbox in the footer. Changes are published on this page with a new date.",
+))
+
+T['ru'].update(dict(
+    nav_shippers="Грузовладельцам",
+
+    trust_eyebrow="Проверенный перевозчик",
+    trust_h2="Проверьте нас до звонка.",
+    trust_lead="Наше авторити, страховка и история безопасности открыты. Найдите нас в реестре FMCSA — искать по номерам ниже.",
+    trust_safer="Проверить в FMCSA SAFER",
+    trust_usdot="Номер USDOT", trust_mc="Номер MC",
+    trust_ins="Страховка", trust_ins_liab="auto liability", trust_ins_cargo="cargo",
+    trust_since="Работаем с", trust_years="{n} лет под своим авторити",
+    trust_addr="Офис", trust_phone="Прямой номер", trust_phone_show="Показать номер",
+    trust_phone_note="Отвечает владелец. Звоните по работе или по грузу.",
+
+    oo_eyebrow="Owner-operator",
+    oo_h2="Условия — простыми цифрами.",
+    oo_lead="Вы приводите трак, мы даём грузы, трейлер и бэк-офис. Без принудительной диспетчеризации: вы говорите, где хотите ходить и когда быть дома.",
+    oo_pct_t="от гросса — ваши",
+    oo_pct_d="Процент от ставки на каждом грузе, который вы видите до того, как его взять. Расчёт каждую неделю.",
+    oo_in_t="Что входит",
+    oo_in_1="Диспетчер 24/7, планирование грузов и проверка брокера до выезда",
+    oo_in_2="Трейлер dry van 53' на грузы, где он нужен",
+    oo_in_3="ELD, трекинг и приложение водителя со всеми документами по грузу",
+    oo_in_4="Номера, отчёты IFTA и пермиты под нашим авторити",
+    oo_out_t="Что вычитается из гросса",
+    oo_out_1="Топливо — покупаете вы, скидки по нашей топливной карте",
+    oo_out_2="Страховка occupational accident",
+    oo_out_3="Ваша доля в страховке груза и ответственности",
+    oo_out_4="Депозит escrow, возвращается при уходе",
+    oo_note="Точные цифры фиксируются письменно в лизинговом договоре до подписания — потом ничего не меняется.",
+    oo_btn="Подать анкету как owner-operator",
+
+    apply_pt1="Перезванивает ваш будущий диспетчер, а не рекрутер из колл-центра.",
+    apply_pt2="Проверки PSP и Clearinghouse делаем только с вашего согласия, и результаты вы видите.",
+    apply_pt3="Взяли? Ориентация в Кливленде, TN, и в течение недели вы в рейсе.",
+
+    f_step1="Шаг 1 из 2 — как с вами связаться", f_step2="Шаг 2 из 2 — ваш опыт",
+    f_step1_s="Контакты", f_step2_s="Опыт",
+    f_next="Дальше", f_back="Назад", f_choose="Выберите…",
+    f_state="Штат, где живёте",
+    f_run="Как хотите работать?",
+    f_run_co="Водитель компании", f_run_co_d="Наш трак, за милю или процентом",
+    f_run_oo="Owner-operator", f_run_oo_d="Ваш трак под нашим авторити",
+    f_pos_solo_d="Один водитель, от побережья до побережья", f_pos_team_d="Двое водителей, трак не стоит",
+    f_years="Стаж с CDL-A",
+    f_y0="Меньше года", f_y1="1–2 года", f_y3="3–5 лет", f_y5="Больше 5 лет",
+    f_exptype="Есть опыт с",
+    f_e_van="Dry van", f_e_reefer="Reefer", f_e_flat="Flatbed", f_e_team="Работа в тиме", f_e_po="Power only",
+    f_avail="Когда готовы выйти?",
+    f_truck="Ваш трак", f_truck_ph="например, 2021 Freightliner Cascadia",
+    f_consent_l="Согласие на PSP / Clearinghouse", f_yes="да",
+    f_consent="Разрешаю Maya Logistics Inc запросить мою выписку FMCSA Pre-Employment Screening Program (PSP), сделать ограниченный запрос в FMCSA Drug &amp; Alcohol Clearinghouse и связываться со мной по телефону, SMS или e-mail по этой анкете.",
+    f_consent_note="Обе проверки обязательны по федеральным правилам (49 CFR §391.23 и Part 382) при любом найме с CDL. Полный запрос в Clearinghouse делается только после условного оффера и с вашего отдельного согласия на сайте FMCSA.",
+    f_sending="Отправляем…",
+    f_fail="Наш сервер не ответил, поэтому анкета собрана письмом — отправьте его из Gmail или почтовой программы, оно придёт тем же людям.",
+    f_sent_t="Анкета получена",
+    f_sent_d="Она уже в нашей диспетчерской системе. Перезвоним в тот же рабочий день — или позвоните сами:",
+    f_sent_call="Прямой номер",
+
+    comp_p3_a="Наши диспетчеры учатся в школе",
+    comp_p3_b=" — те, кто учит диспетчеров по всей отрасли, ведут и нашу диспетчерскую, поэтому водитель получает спланированные мили, а не догадки.",
+
+    ship_form_t="Запросить ставку",
+    fs_company="Компания", fs_contact="Контактное лицо",
+    fs_lane="Маршрут", fs_lane_ph="Chattanooga, TN → Dallas, TX",
+    fs_date="Дата погрузки", fs_eq="Оборудование",
+    fs_cargo="Груз и вес", fs_cargo_ph="например, бумага на паллетах, 42 000 lb",
+    fs_send="Получить ставку",
+    ship_sent_t="Запрос получен",
+    ship_sent_d="Диспетчер вернётся со ставкой в тот же рабочий день.",
+
+    foot_legal="Документы", foot_privacy="Политика конфиденциальности", foot_terms="Условия использования",
+
+    job_solo_t="Водитель CDL-A OTR (Solo) — Dry Van / Power Only",
+    job_team_t="Водители CDL-A OTR Team — Dry Van / Power Only",
+    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–32% от гросса",
+    job_desc_tail="Dry van и power only по всем 48 штатам, новые траки 2026, ELD на каждой машине, диспетчер по-английски, по-испански, по-русски, по-украински и по-румынски. Анкета на сайте — перезваниваем в тот же рабочий день.",
+    job_quals="Действующий CDL класса A; актуальная медкарта DOT; разрешение на работу в США; приемлемые MVR и PSP; готовность к OTR.",
+
+    pg_updated="Обновлено", pg_back="На сайт",
+
+    pv_title="Политика конфиденциальности",
+    pv_desc="Что Maya Logistics Inc собирает через анкету водителя и форму запроса ставки, где это хранится и как долго.",
+    pv_1_t="Кто мы",
+    pv_1_d="Этот сайт ведёт Maya Logistics Inc, перевозчик из Кливленда, штат Теннесси, и он отвечает за данные, которые вы через сайт отправляете. Вопросы по политике — на ящик в подвале страницы.",
+    pv_2_t="Что мы собираем",
+    pv_2_d="Анкета водителя: имя, телефон, e-mail, штат, штат CDL, стаж и тип опыта, дата выхода, водитель компании или owner-operator, ваше сообщение и согласие на проверки PSP и Clearinghouse. Запрос ставки: компания, контактное лицо, телефон или e-mail, маршрут, дата погрузки, оборудование, груз и вес.\n\nВместе с каждой формой записываем язык страницы, время отправки, адрес страницы и — если вы пришли с рекламы — её метки (utm). Сайт не ставит cookie и не использует стороннюю аналитику и трекеры.",
+    pv_3_t="Зачем",
+    pv_3_d="Чтобы рассмотреть анкету и перезвонить, провести проверки, которые федеральные правила требуют при найме водителя с CDL, и подготовить ставку для грузовладельца. Мы не продаём и не передаём данные за деньги и не используем их для рекламы.",
+    pv_4_t="Где хранится",
+    pv_4_d="Заявки попадают в диспетчерскую систему компании на app.mayalogisticsinc.com, где их видят только диспетчеры и рекрутинг. Копия может уйти на почтовые ящики компании и в рекрутинговый чат в Telegram. Если сервер недоступен, форма собирает письмо, которое вы сами отправляете на те же ящики.",
+    pv_5_t="Как долго храним",
+    pv_5_d="Анкеты водителей, которых не наняли, храним до двух лет, потом удаляем. После найма данные становятся частью driver qualification file, который по федеральным правилам хранится всё время работы и три года после. Запросы ставок храним, пока нужно для работы с клиентом.",
+    pv_6_t="Кто ещё видит",
+    pv_6_d="FMCSA (выписка PSP и запрос в Clearinghouse — только с вашего согласия), провайдеры проверок MVR и background, наш страховщик и хостинг-провайдеры сайта и TMS. Больше никто.",
+    pv_7_t="Ваши права",
+    pv_7_d="Вы можете спросить, что мы о вас храним, попросить исправить или удалить данные и отозвать согласие в любой момент, написав нам. Отвечаем в течение 30 дней. Изменения политики публикуем на этой странице с новой датой.",
+
+    tm_title="Условия использования",
+    tm_desc="Условия использования mayalogisticsinc.com, отправки анкеты водителя и запроса ставки у Maya Logistics Inc.",
+    tm_1_t="О сайте",
+    tm_1_d="Сайт рассказывает о Maya Logistics Inc, вакансиях водителей и услугах перевозки. Информация — общая: цифры оплаты даны диапазонами и зависят от позиции, маршрутов и выбранного плана, а обязательные условия — те, что в вашем письменном договоре с компанией.",
+    tm_2_t="Анкеты",
+    tm_2_d="Отправка анкеты не создаёт трудового или лизингового договора. Отправляя её, вы подтверждаете, что данные верны и что у вас есть право работать в США. Мы можем отклонить анкету без объяснения причин.",
+    tm_3_t="Согласие на связь",
+    tm_3_d="Отправляя форму, вы соглашаетесь, что мы можем звонить, писать SMS или e-mail по вашей анкете или запросу ставки. В любой момент можно попросить нас прекратить.",
+    tm_4_t="Ставки",
+    tm_4_d="Ставка — это предложение, действующее на указанную дату погрузки и на указанных условиях. Груз считается забронированным только после нашего письменного подтверждения (rate confirmation).",
+    tm_5_t="Контент и ответственность",
+    tm_5_d="Тексты, фото и дизайн сайта принадлежат Maya Logistics Inc или используются по лицензии. У портала app.mayalogisticsinc.com свои условия. Сайт предоставляется как есть; мы не отвечаем за перебои и за содержимое внешних сайтов, на которые ссылаемся.",
+    tm_6_t="Право и контакты",
+    tm_6_d="Условия регулируются законами штата Теннесси, США. Вопросы — на ящик в подвале страницы. Изменения публикуем на этой странице с новой датой.",
+))
+
+T['es'].update(dict(
+    nav_shippers="Embarcadores",
+
+    trust_eyebrow="Transportista verificado",
+    trust_h2="Verifíquenos antes de llamar.",
+    trust_lead="Nuestra autoridad, el seguro y el historial de seguridad son públicos. Búsquenos en el registro de la FMCSA — los números de abajo son los que hay que buscar.",
+    trust_safer="Verificar en FMCSA SAFER",
+    trust_usdot="Número USDOT", trust_mc="Número MC",
+    trust_ins="Seguro", trust_ins_liab="auto liability", trust_ins_cargo="cargo",
+    trust_since="En el negocio desde", trust_years="{n} años con autoridad propia",
+    trust_addr="Oficina", trust_phone="Línea directa", trust_phone_show="Mostrar el número",
+    trust_phone_note="Contesta el dueño. Llame por trabajo o por una carga.",
+
+    oo_eyebrow="Owner-operators",
+    oo_h2="El trato, en números claros.",
+    oo_lead="Usted pone el camión; nosotros, la carga, el remolque y la oficina. Sin despacho forzado: usted dice por dónde quiere rodar y cuándo quiere estar en casa.",
+    oo_pct_t="del gross es para usted",
+    oo_pct_d="Porcentaje del flete en cada carga, que ve antes de aceptarla. Liquidaciones semanales.",
+    oo_in_t="Qué incluye",
+    oo_in_1="Despacho 24/7, planificación de cargas y verificación del broker antes de salir",
+    oo_in_2="Remolque dry van de 53' para las cargas que lo necesitan",
+    oo_in_3="ELD, rastreo y la app del conductor con todos los documentos de la carga",
+    oo_in_4="Placas, declaraciones IFTA y permisos bajo nuestra autoridad",
+    oo_out_t="Qué se descuenta del gross",
+    oo_out_1="Combustible — lo compra usted, con los descuentos de nuestra tarjeta",
+    oo_out_2="Seguro de accidentes ocupacionales",
+    oo_out_3="Su parte del seguro de carga y responsabilidad",
+    oo_out_4="Depósito en escrow, que se devuelve al irse",
+    oo_note="Las cifras exactas quedan por escrito en su contrato de arrendamiento antes de firmar — después no cambia nada.",
+    oo_btn="Solicitar como owner-operator",
+
+    apply_pt1="Le devuelve la llamada su propio despachador, no un reclutador de un call center.",
+    apply_pt2="Las verificaciones PSP y Clearinghouse se hacen solo con su consentimiento, y usted ve los resultados.",
+    apply_pt3="¿Contratado? Orientación en Cleveland, TN, y en una semana está rodando.",
+
+    f_step1="Paso 1 de 2 — Cómo contactarle", f_step2="Paso 2 de 2 — Su experiencia",
+    f_step1_s="Contacto", f_step2_s="Experiencia",
+    f_next="Siguiente", f_back="Atrás", f_choose="Elija…",
+    f_state="Estado donde vive",
+    f_run="¿Cómo quiere trabajar?",
+    f_run_co="Conductor de la empresa", f_run_co_d="Nuestro camión, por milla o porcentaje",
+    f_run_oo="Owner-operator", f_run_oo_d="Su camión bajo nuestra autoridad",
+    f_pos_solo_d="Un conductor, de costa a costa", f_pos_team_d="Dos conductores, el camión no para",
+    f_years="Años de experiencia con CDL-A",
+    f_y0="Menos de 1 año", f_y1="1–2 años", f_y3="3–5 años", f_y5="Más de 5 años",
+    f_exptype="Experiencia con",
+    f_e_van="Dry van", f_e_reefer="Reefer", f_e_flat="Flatbed", f_e_team="Equipo (team)", f_e_po="Power only",
+    f_avail="¿Cuándo puede empezar?",
+    f_truck="Su camión", f_truck_ph="p. ej. 2021 Freightliner Cascadia",
+    f_consent_l="Consentimiento PSP / Clearinghouse", f_yes="sí",
+    f_consent="Autorizo a Maya Logistics Inc a obtener mi registro del FMCSA Pre-Employment Screening Program (PSP), a realizar una consulta limitada en el FMCSA Drug &amp; Alcohol Clearinghouse y a contactarme por teléfono, mensaje de texto o correo sobre esta solicitud.",
+    f_consent_note="Ambas verificaciones son obligatorias por las normas federales (49 CFR §391.23 y Parte 382) en toda contratación con CDL. La consulta completa del Clearinghouse se hace solo tras una oferta condicional y con su consentimiento aparte en el sitio de la FMCSA.",
+    f_sending="Enviando…",
+    f_fail="Nuestro servidor no respondió, así que la solicitud quedó lista como correo — envíela desde Gmail o su programa de correo y llega a las mismas personas.",
+    f_sent_t="Solicitud recibida",
+    f_sent_d="Ya está en nuestro sistema de despacho. Le llamamos el mismo día hábil — o llámenos ahora:",
+    f_sent_call="Línea directa",
+
+    comp_p3_a="Nuestros despachadores se forman en la escuela",
+    comp_p3_b=" — quienes enseñan despacho a la industria llevan también nuestra oficina, así que el conductor recibe millas planificadas, no suposiciones.",
+
+    ship_form_t="Pedir una tarifa",
+    fs_company="Empresa", fs_contact="Nombre de contacto",
+    fs_lane="Ruta", fs_lane_ph="Chattanooga, TN → Dallas, TX",
+    fs_date="Fecha de recogida", fs_eq="Equipo",
+    fs_cargo="Mercancía y peso", fs_cargo_ph="p. ej. papel en tarimas, 42,000 lb",
+    fs_send="Obtener tarifa",
+    ship_sent_t="Solicitud recibida",
+    ship_sent_d="Un despachador le responde con la tarifa el mismo día hábil.",
+
+    foot_legal="Legal", foot_privacy="Política de privacidad", foot_terms="Términos de uso",
+
+    job_solo_t="Conductor CDL-A OTR (Solo) — Dry Van / Power Only",
+    job_team_t="Conductores CDL-A OTR Team — Dry Van / Power Only",
+    job_oo_t="Owner-Operator CDL-A — Dry Van / Power Only, 30–32% del gross",
+    job_desc_tail="Dry van y power only por los 48 estados, camiones nuevos 2026, ELD en cada unidad, despacho en inglés, español, ruso, ucraniano y rumano. Solicite en el sitio — le llamamos el mismo día hábil.",
+    job_quals="CDL clase A vigente; tarjeta médica DOT al día; autorización para trabajar en EE. UU.; MVR y PSP aceptables; disponible para OTR.",
+
+    pg_updated="Última actualización", pg_back="Volver al sitio",
+
+    pv_title="Política de privacidad",
+    pv_desc="Qué recoge Maya Logistics Inc a través de la solicitud de conductor y el formulario de tarifa, dónde se guarda y por cuánto tiempo.",
+    pv_1_t="Quiénes somos",
+    pv_1_d="Este sitio lo opera Maya Logistics Inc, transportista con sede en Cleveland, Tennessee, responsable de los datos que usted envía a través de él. Las preguntas sobre esta política van al correo del pie de página.",
+    pv_2_t="Qué recogemos",
+    pv_2_d="Solicitud de conductor: nombre, teléfono, correo, estado, estado de la CDL, años y tipo de experiencia, fecha de inicio, conductor de empresa u owner-operator, su mensaje y su consentimiento para las verificaciones PSP y Clearinghouse. Solicitud de tarifa: empresa, contacto, teléfono o correo, ruta, fecha de recogida, equipo, mercancía y peso.\n\nCon cada formulario registramos también el idioma de la página, la hora de envío, la dirección de la página y — si llegó desde un anuncio — sus etiquetas (utm). El sitio no usa cookies ni analítica o rastreadores de terceros.",
+    pv_3_t="Para qué",
+    pv_3_d="Para revisar su solicitud y llamarle, realizar las verificaciones previas que las normas federales exigen para un conductor con CDL y preparar una tarifa para un embarcador. No vendemos ni alquilamos sus datos ni los usamos para publicidad.",
+    pv_4_t="Dónde se guarda",
+    pv_4_d="Los envíos van al sistema de gestión de transporte de la empresa en app.mayalogisticsinc.com, donde solo los ve el personal de despacho y reclutamiento. Una copia puede llegar a los buzones de la empresa y al chat de reclutamiento en Telegram. Si el servidor no responde, el formulario prepara un correo que usted mismo envía a esos buzones.",
+    pv_5_t="Cuánto tiempo",
+    pv_5_d="Las solicitudes de conductores no contratados se guardan hasta dos años y luego se borran. Al ser contratado, los datos pasan al driver qualification file, que las normas federales obligan a conservar durante el empleo y tres años después. Las solicitudes de tarifa se guardan mientras haga falta para atender la cuenta.",
+    pv_6_t="Quién más los ve",
+    pv_6_d="La FMCSA (registro PSP y consulta al Clearinghouse, solo con su consentimiento), los proveedores que hacen el MVR y las verificaciones de antecedentes, nuestra aseguradora y los proveedores de alojamiento del sitio y del TMS. Nadie más.",
+    pv_7_t="Sus derechos",
+    pv_7_d="Puede preguntar qué guardamos sobre usted, pedir que lo corrijamos o lo borremos y retirar su consentimiento en cualquier momento escribiéndonos. Respondemos en 30 días. Los cambios de esta política se publican en esta página con nueva fecha.",
+
+    tm_title="Términos de uso",
+    tm_desc="Términos para usar mayalogisticsinc.com, enviar una solicitud de conductor o pedir una tarifa a Maya Logistics Inc.",
+    tm_1_t="Sobre este sitio",
+    tm_1_d="Este sitio presenta a Maya Logistics Inc, sus puestos de conductor y sus servicios de transporte. La información es orientativa: las cifras de pago son rangos que dependen del puesto, las rutas y el plan elegido, y las condiciones vinculantes son las de su acuerdo escrito con la empresa.",
+    tm_2_t="Solicitudes",
+    tm_2_d="Enviar una solicitud no crea un contrato de empleo ni de arrendamiento. Al enviarla confirma que la información es cierta y que está autorizado para trabajar en Estados Unidos. Podemos rechazar una solicitud sin dar motivo.",
+    tm_3_t="Consentimiento de contacto",
+    tm_3_d="Al enviar un formulario acepta que le llamemos, le escribamos por mensaje de texto o por correo sobre su solicitud o su pedido de tarifa. Puede pedirnos que paremos en cualquier momento.",
+    tm_4_t="Tarifas",
+    tm_4_d="Una tarifa es una oferta válida para la fecha de recogida y las condiciones indicadas. Una carga queda reservada solo cuando la confirmamos por escrito con un rate confirmation.",
+    tm_5_t="Contenido y responsabilidad",
+    tm_5_d="Los textos, fotos y el diseño del sitio pertenecen a Maya Logistics Inc o se usan con licencia. El portal app.mayalogisticsinc.com tiene sus propios términos. El sitio se ofrece tal cual; no respondemos por interrupciones ni por el contenido de sitios externos enlazados.",
+    tm_6_t="Ley y contacto",
+    tm_6_d="Estos términos se rigen por las leyes del Estado de Tennessee, EE. UU. Las preguntas van al correo del pie de página. Los cambios se publican en esta página con nueva fecha.",
+))

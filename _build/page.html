@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{pg_title}} — Maya Logistics Inc</title>
+<meta name="description" content="{{pg_desc}}">
+<meta name="theme-color" content="#086D8F">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mayalogisticsinc.com{{pg_path}}">
+{{hreflangs}}
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mayalogisticsinc.com{{pg_path}}">
+<meta property="og:title" content="{{pg_title}} — Maya Logistics Inc">
+<meta property="og:description" content="{{pg_desc}}">
+<meta property="og:image" content="https://mayalogisticsinc.com/assets/hero-1600.webp">
+<meta property="og:locale" content="{{locale}}">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v={{ver}}">
+<script type="application/ld+json">
+{{jsonld}}
+</script>
+</head>
+<body data-mail-enc="{{mail_enc}}" data-lang="{{lang}}">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="{{path}}" aria-label="Maya Logistics Inc">
+      <img src="/assets/logo.png" width="760" height="202" alt="Maya Logistics Inc">
+    </a>
+    <button class="burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu" aria-label="{{nav_menu}}">
+      <span></span>
+    </button>
+    <nav class="nav" id="menu" aria-label="{{nav_menu}}">
+      <ul class="nav-links">
+        <li><a href="{{path}}#positions">{{nav_positions}}</a></li>
+        <li><a href="{{path}}#pay">{{nav_pay}}</a></li>
+        <li><a href="{{path}}#requirements">{{nav_req}}</a></li>
+        <li><a href="{{path}}#company">{{nav_company}}</a></li>
+        <li><a href="{{path}}#shippers">{{nav_shippers}}</a></li>
+      </ul>
+      <div class="nav-side">
+{{langswitch}}
+        <a class="btn btn-o" href="{{path}}#apply">{{cta_apply}}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="legal-page">
+  <div class="wrap legal-in">
+    <p class="eyebrow">Maya Logistics Inc</p>
+    <h1>{{pg_h1}}</h1>
+    <p class="legal-date">{{pg_updated}}: {{today}}</p>
+{{pg_body}}
+    <p class="legal-back"><a href="{{path}}">← {{pg_back}}</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <img src="/assets/logo-light.png" width="760" height="202" alt="Maya Logistics Inc" loading="lazy">
+        <p>{{foot_about}}</p>
+      </div>
+      <div>
+        <h4>{{foot_drivers}}</h4>
+        <ul>
+          <li><a href="{{path}}#positions">{{nav_positions}}</a></li>
+          <li><a href="{{path}}#pay">{{nav_pay}}</a></li>
+          <li><a href="{{path}}#requirements">{{nav_req}}</a></li>
+          <li><a href="{{path}}#apply">{{apply_eyebrow}}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{{foot_company}}</h4>
+        <ul>
+          <li><a href="{{path}}#company">{{nav_company}}</a></li>
+          <li><a href="{{path}}#platform">{{nav_platform}}</a></li>
+          <li><a href="{{path}}#shippers">{{ship_eyebrow}}</a></li>
+          <li><a href="{{path}}#trust">{{trust_eyebrow}}</a></li>
+          <li><a data-mail href="{{path}}#apply" data-mail-addr></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{{foot_legal}}</h4>
+        <ul>
+          <li><a href="{{path}}privacy/">{{foot_privacy}}</a></li>
+          <li><a href="{{path}}terms/">{{foot_terms}}</a></li>
+          <li><a href="{{safer_url}}" target="_blank" rel="noopener"{{safer_hidden}}>FMCSA SAFER</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {{year}} Maya Logistics Inc. {{foot_rights}}</span>
+      <span{{dot_line_hidden}}>USDOT {{usdot}} · MC-{{mc}}</span>
+      <span>{{foot_place}}</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="mbox" id="mailbox" aria-labelledby="mbox-title">
+  <div class="mbox-in">
+    <div class="mbox-x"><form method="dialog"><button type="submit" aria-label="{{mbox_close}}">&times;</button></form></div>
+    <h3 id="mbox-title" data-mbox-title>{{mbox_title}}</h3>
+    <p class="mbox-sub" data-mbox-sub hidden></p>
+    <div class="mbox-addr">
+      <span data-mbox-addr></span>
+      <button class="mbox-copy" type="button" data-mbox-copy-addr data-done="{{mbox_done}}">{{mbox_copy}}</button>
+    </div>
+    <textarea data-mbox-body readonly hidden aria-label="{{mbox_letter}}"></textarea>
+    <div class="mbox-btns">
+      <a class="btn btn-o" data-mbox-gmail href="https://mail.google.com/" target="_blank" rel="noopener">{{mbox_gmail}}</a>
+      <a class="btn btn-line" data-mbox-mailto href="{{path}}#apply">{{mbox_app}}</a>
+      <button class="btn btn-line" type="button" data-mbox-copy-body data-done="{{mbox_done}}" hidden>{{mbox_copy_letter}}</button>
+    </div>
+    <p class="mbox-warn" data-mbox-fallback hidden>{{mbox_no_app}}</p>
+    <p class="mbox-note" data-mbox-note hidden>{{mbox_note}}</p>
+  </div>
+</dialog>
+
+<script src="/assets/site.js?v={{ver}}" defer></script>
+</body>
+</html>
